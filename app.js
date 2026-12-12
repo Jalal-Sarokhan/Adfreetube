@@ -64,7 +64,7 @@ let configReady = loadConfig();
 
 async function api(path, retried) {
   await configReady;
-  if (!server) throw new Error('ما في عنوان سيرفر. شغّل الكمبيوتر بالبيت.');
+  if (!server) throw Object.assign(new Error('ما في عنوان سيرفر. شغّل الكمبيوتر بالبيت.'), { offline: true });
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 45000);
   try {
@@ -81,11 +81,36 @@ async function api(path, retried) {
       await configReady;
       if (server !== old) return api(path, true);
     }
-    throw new Error('السيرفر بالبيت مش عم يرد. تأكد إنو الكمبيوتر شغّال ومتصل بالنت.');
+    throw Object.assign(new Error('الكمبيوتر بالبيت مطفي أو مش متصل، فما فيني جيب المقاطع هلّق.'), { offline: true });
   } finally {
     clearTimeout(timer);
   }
 }
+/* ===== بديل لما يكون الكمبيوتر مطفي: منفتح نفس الشي بتطبيق بلا إعلانات عالموبايل ===== */
+const UA = navigator.userAgent;
+const isIOS = /iPad|iPhone|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/.test(UA);
+function androidIntent(url, pkg, store) {
+  const u = new URL(url);
+  return `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=https;package=${pkg};S.browser_fallback_url=${encodeURIComponent(store)};end`;
+}
+function fallbackHTML(err, ytUrl) {
+  const msg = `<p class="error">${esc(err.message)}</p>`;
+  if (!err.offline) return msg;
+  let btns;
+  if (isAndroid) {
+    btns = `<a class="btn" href="${androidIntent(ytUrl, 'org.schabi.newpipe', 'https://newpipe.net/#download')}">افتح بـ NewPipe</a>
+      <a class="btn secondary" href="${androidIntent(ytUrl, 'com.brave.browser', 'https://play.google.com/store/apps/details?id=com.brave.browser')}">افتح بـ Brave</a>`;
+  } else if (isIOS) {
+    btns = `<a class="btn" href="brave://open-url?url=${encodeURIComponent(ytUrl)}">افتح بـ Brave</a>
+      <a class="btn secondary" href="https://apps.apple.com/app/id1052879175">نزّل Brave (مجاني)</a>`;
+  } else {
+    btns = `<a class="btn" href="${esc(ytUrl)}" target="_blank" rel="noopener">افتح بيوتيوب</a>`;
+  }
+  return `${msg}<div class="fallback"><p>بس فيك تكمّل بلا إعلانات هلّق:</p>${btns}
+    <p class="hint">${isAndroid ? 'NewPipe و Brave بيشتغلوا بلا إعلانات وبلا الكمبيوتر.' : isIOS ? 'Brave بيفتح يوتيوب بلا إعلانات وبيكمّل الصوت بالخلفية، بلا الكمبيوتر.' : 'استعمل متصفح Brave أو إضافة uBlock Origin.'}</p></div>`;
+}
+
 const abs = (u) => (u && u.startsWith('/') ? server + u : u);
 
 /* ================= عرض القوائم ================= */
@@ -121,7 +146,7 @@ async function showHome() {
   try {
     renderGrid($('#homeGrid'), await api('/trending?region=' + REGION));
   } catch (e) {
-    $('#homeGrid').innerHTML = `<p class="error">${esc(e.message)}</p>`;
+    $('#homeGrid').innerHTML = fallbackHTML(e, 'https://www.youtube.com/');
   }
 }
 
@@ -132,7 +157,7 @@ async function showSearch(q) {
     const res = await api('/search?q=' + encodeURIComponent(q) + '&filter=videos');
     renderGrid($('#searchGrid'), res.items);
   } catch (e) {
-    $('#searchGrid').innerHTML = `<p class="error">${esc(e.message)}</p>`;
+    $('#searchGrid').innerHTML = fallbackHTML(e, 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q));
   }
 }
 
@@ -266,7 +291,8 @@ async function loadVideo(id, { pushHistory = true } = {}) {
     s = await api('/streams/' + id);
   } catch (e) {
     setLoading(false);
-    $('#watchTitle').textContent = e.message;
+    if (id !== currentId) return;
+    $('#related').innerHTML = fallbackHTML(e, 'https://www.youtube.com/watch?v=' + id);
     return;
   }
   if (id !== currentId) return; // المستخدم اختار مقطع تاني بهالوقت
