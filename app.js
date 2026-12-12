@@ -56,7 +56,38 @@ css.textContent = `
 if (document.documentElement) document.documentElement.appendChild(css);
 else document.addEventListener('DOMContentLoaded', () => document.documentElement.appendChild(css));
 
-/* ---------- 3. Hintergrund-Wiedergabe erlauben ---------- */
+/* ---------- 3. Hintergrund-Wiedergabe erlauben ----------
+ * a) YouTube darf nicht merken, dass die Seite im Hintergrund ist (sonst pausiert es selbst).
+ * b) iOS pausiert Videos beim Sperren des Bildschirms trotzdem selbst. Kommt so eine Pause
+ *    direkt nach dem Wechsel in den Hintergrund, starten wir sofort weiter (dann nur Ton).
+ *    Pausierst du selbst (z. B. auf dem Sperrbildschirm), bleibt es pausiert. */
+const realHidden = (() => {
+  const d = Object.getOwnPropertyDescriptor(Document.prototype, 'hidden');
+  return () => { try { return d ? d.get.call(document) : false; } catch { return false; } };
+})();
+let wentHiddenAt = 0, lastPause = null;
+const resume = (v) => {
+  for (const ms of [50, 400, 1200]) setTimeout(() => { if (v.paused && realHidden()) v.play().catch(() => {}); }, ms);
+};
+// Reihenfolge ist je nach iOS-Version verschieden: erst Pause, dann Hintergrund – oder umgekehrt.
+const markHidden = () => {
+  if (!realHidden()) return;
+  wentHiddenAt = Date.now();
+  if (lastPause && Date.now() - lastPause.at < 1500) resume(lastPause.v);
+};
+document.addEventListener('pause', (e) => {
+  const v = e.target;
+  if (!(v instanceof HTMLMediaElement) || v.ended || v.style.opacity === '0') return;
+  lastPause = { v, at: Date.now() };
+  if (realHidden() && Date.now() - wentHiddenAt < 3000) resume(v);
+}, true);
+for (const ev of ['pagehide', 'blur', 'freeze']) {
+  window.addEventListener(ev, (e) => {
+    if (e.target !== window && e.target !== document) return; // Fokuswechsel in der Seite nicht anfassen
+    markHidden();
+    if (ev !== 'pagehide') e.stopImmediatePropagation();
+  }, true);
+}
 try {
   Object.defineProperty(document, 'hidden', { configurable: true, get: () => false });
   Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'visible' });
@@ -64,8 +95,8 @@ try {
   Object.defineProperty(document, 'webkitVisibilityState', { configurable: true, get: () => 'visible' });
 } catch {}
 for (const ev of ['visibilitychange', 'webkitvisibilitychange']) {
-  document.addEventListener(ev, (e) => e.stopImmediatePropagation(), true);
-  window.addEventListener(ev, (e) => e.stopImmediatePropagation(), true);
+  document.addEventListener(ev, (e) => { markHidden(); e.stopImmediatePropagation(); }, true);
+  window.addEventListener(ev, (e) => { markHidden(); e.stopImmediatePropagation(); }, true);
 }
 
 /* ---------- Anzeige: kurz bestätigen, dass es läuft ---------- */
