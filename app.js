@@ -65,34 +65,21 @@ const realHidden = (() => {
   const d = Object.getOwnPropertyDescriptor(Document.prototype, 'hidden');
   return () => { try { return d ? d.get.call(document) : false; } catch { return false; } };
 })();
-// Hat der Nutzer selbst pausiert (Sperrbildschirm, Kopfhörer, Auto)? Das läuft über die Media Session.
-let userPausedAt = 0;
-if (navigator.mediaSession && navigator.mediaSession.setActionHandler) {
-  const orig = navigator.mediaSession.setActionHandler.bind(navigator.mediaSession);
-  navigator.mediaSession.setActionHandler = (action, handler) => orig(action, handler && ((d) => {
-    if (action === 'pause' || action === 'stop') userPausedAt = Date.now();
-    return handler(d);
-  }));
-}
 let wentHiddenAt = 0, lastPause = null;
-const userPausedRecently = () => Date.now() - userPausedAt < 2500;
 const resume = (v) => {
-  for (const ms of [0, 300, 1000, 2500]) setTimeout(() => {
-    if (v.paused && !v.ended && realHidden() && !userPausedRecently()) v.play().catch(() => {});
-  }, ms);
+  for (const ms of [50, 400, 1200]) setTimeout(() => { if (v.paused && realHidden()) v.play().catch(() => {}); }, ms);
 };
 // Reihenfolge ist je nach iOS-Version verschieden: erst Pause, dann Hintergrund – oder umgekehrt.
 const markHidden = () => {
   if (!realHidden()) return;
   wentHiddenAt = Date.now();
-  if (lastPause && Date.now() - lastPause.at < 2000 && !userPausedRecently()) resume(lastPause.v);
+  if (lastPause && Date.now() - lastPause.at < 1500) resume(lastPause.v);
 };
 document.addEventListener('pause', (e) => {
   const v = e.target;
   if (!(v instanceof HTMLMediaElement) || v.ended || v.style.opacity === '0') return;
   lastPause = { v, at: Date.now() };
-  // Im Hintergrund pausiert, ohne dass der Nutzer Pause gedrückt hat -> weiter
-  if (realHidden() && !userPausedRecently()) resume(v);
+  if (realHidden() && Date.now() - wentHiddenAt < 3000) resume(v);
 }, true);
 for (const ev of ['pagehide', 'blur', 'freeze']) {
   window.addEventListener(ev, (e) => {
