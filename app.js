@@ -10,11 +10,9 @@
 
 /* ================= إعدادات ================= */
 const DEFAULT_INSTANCES = [
+  'https://api.piped.private.coffee',
+  'https://pipedapi.ducks.party',
   'https://pipedapi.kavin.rocks',
-  'https://api.piped.yt',
-  'https://pipedapi.adminforge.de',
-  'https://piped-api.privacy.com.de',
-  'https://pipedapi.drgns.space',
 ];
 const REGION = 'DE';
 const MAX_VIDEO_HEIGHT = 720;
