@@ -149,3 +149,10 @@ main, #watch { padding: 12px; max-width: 1100px; margin: 0 auto; }
 @media (orientation: landscape) and (max-height: 500px) {
   #watch .player { height: calc(100vh - 70px); aspect-ratio: auto; }
 }
+
+/* الإعدادات: السيرفر */
+.server-line { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.server-line code { font-size: 12px; opacity: .75; word-break: break-all; }
+.settings details { margin-top: 12px; }
+.settings summary { cursor: pointer; opacity: .8; }
+.settings .hint { font-size: 13px; opacity: .65; }

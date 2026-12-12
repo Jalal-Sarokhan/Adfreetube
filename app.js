@@ -1,7 +1,8 @@
 /* AdFreeTube – PWA لمشاهدة يوتيوب بدون إعلانات، مع تشغيل بالخلفية.
  *
  * الفكرة:
- *  - البيانات وروابط الفيديو بتجي من Piped API (مفتوح المصدر)، فما في إعلانات أصلاً.
+ *  - البيانات والفيديو بيجوا من سيرفر صغير على الكمبيوتر بالبيت (yt-dlp)، فما في إعلانات أصلاً.
+ *    عنوان السيرفر بينكتب تلقائياً بـ config.json (شوف server/start-server.ps1).
  *  - الصوت بيتشغل بعنصر <audio> مستقل، والصورة بعنصر <video> مكتوم ومتزامن معه.
  *    لما تطفي الشاشة، النظام بيوقف الفيديو بس الصوت بيكمل، وبس ترجع منعيد مزامنة الصورة.
  *  - Media Session API بتعطيك أزرار التحكم على شاشة القفل ومركز التحكم.
@@ -9,11 +10,8 @@
 'use strict';
 
 /* ================= إعدادات ================= */
-const DEFAULT_INSTANCES = [
-  'https://api.piped.private.coffee',
-  'https://pipedapi.ducks.party',
-  'https://pipedapi.kavin.rocks',
-];
+// عنوان السيرفر (الكمبيوتر بالبيت) بينكتب تلقائياً بـ config.json كل ما يتغيّر.
+// وفيك تحط عنوان يدوي من الإعدادات ⚙ إذا بدك.
 const REGION = 'DE';
 const MAX_VIDEO_HEIGHT = 720;
 
@@ -47,34 +45,48 @@ function toast(msg) {
   toastTimer = setTimeout(() => (t.hidden = true), 3500);
 }
 
-/* ================= API مع تبديل تلقائي بين السيرفرات ================= */
-let instances = store.get('instances', DEFAULT_INSTANCES);
-let currentInstance = store.get('instance', instances[0]);
+/* ================= API (سيرفر البيت) ================= */
+let manualServer = store.get('manualServer', '');
+let server = manualServer || store.get('server', '');
 
-async function api(path) {
-  const order = [currentInstance, ...instances.filter((i) => i !== currentInstance)];
-  let lastErr;
-  for (const base of order) {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 12000);
-    try {
-      const res = await fetch(base + path, { signal: ctrl.signal });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const json = await res.json();
-      if (json && json.error) throw new Error(json.error);
-      if (base !== currentInstance) {
-        currentInstance = base;
-        store.set('instance', base);
-      }
-      return json;
-    } catch (e) {
-      lastErr = e;
-    } finally {
-      clearTimeout(timer);
+// بيجيب العنوان الحالي للسيرفر من config.json (بدون كاش، حتى لو تغيّر العنوان)
+async function loadConfig() {
+  try {
+    const res = await fetch('config.json?t=' + Date.now(), { cache: 'no-store' });
+    const cfg = await res.json();
+    if (cfg.server && !manualServer) {
+      server = cfg.server.replace(/\/+$/, '');
+      store.set('server', server);
     }
-  }
-  throw new Error('كل السيرفرات ما ردّت (' + (lastErr?.message || 'خطأ') + '). جرّب سيرفر تاني من الإعدادات.');
+  } catch { /* منكمّل بآخر عنوان محفوظ */ }
 }
+let configReady = loadConfig();
+
+async function api(path, retried) {
+  await configReady;
+  if (!server) throw new Error('ما في عنوان سيرفر. شغّل الكمبيوتر بالبيت.');
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 45000);
+  try {
+    const res = await fetch(server + path, { signal: ctrl.signal });
+    const json = await res.json().catch(() => ({ error: 'HTTP ' + res.status }));
+    if (!res.ok || (json && json.error)) throw Object.assign(new Error(json.error || 'HTTP ' + res.status), { fromServer: true });
+    return json;
+  } catch (e) {
+    if (e.fromServer) throw e;
+    // السيرفر ما ردّ: يمكن العنوان تغيّر، منجيب config.json من جديد ومنجرّب مرة تانية
+    if (!retried && !manualServer) {
+      const old = server;
+      configReady = loadConfig();
+      await configReady;
+      if (server !== old) return api(path, true);
+    }
+    throw new Error('السيرفر بالبيت مش عم يرد. تأكد إنو الكمبيوتر شغّال ومتصل بالنت.');
+  } finally {
+    clearTimeout(timer);
+  }
+}
+const abs = (u) => (u && u.startsWith('/') ? server + u : u);
 
 /* ================= عرض القوائم ================= */
 function cardHTML(item) {
@@ -125,25 +137,22 @@ async function showSearch(q) {
 }
 
 function showSettings() {
-  const list = instances.map((u) => `
-      <label class="inst">
-        <input type="radio" name="inst" value="${esc(u)}" ${u === currentInstance ? 'checked' : ''}>
-        <span>${esc(u)}</span>
-        <span class="status" data-url="${esc(u)}"></span>
-      </label>`).join('');
   view.innerHTML = `
     <div class="settings">
-      <h2>سيرفر Piped</h2>
-      <p>التطبيق بيجيب الفيديوهات من سيرفرات Piped. إذا وقف واحد، بيجرّب الباقي لحاله. فيك تضيف سيرفر من القائمة الرسمية بـ github.com/TeamPiped/documentation.</p>
-      <div id="instList">${list}</div>
+      <h2>السيرفر</h2>
+      <p>الفيديوهات بتجي من الكمبيوتر بالبيت، فلازم يكون شغّال. العنوان بيتحدّث لحاله.</p>
+      <p class="server-line"><span id="srvState">…</span> <code dir="ltr">${esc(server || '—')}</code></p>
       <div class="row">
-        <input id="newInst" type="url" placeholder="https://pipedapi.example.com">
-        <button class="btn" id="addInst">إضافة</button>
+        <button class="btn secondary" id="testSrv">فحص الاتصال</button>
       </div>
-      <div class="row">
-        <button class="btn secondary" id="testInst">فحص السيرفرات</button>
-        <button class="btn secondary" id="resetInst">استرجاع الافتراضي</button>
-      </div>
+      <details>
+        <summary>عنوان يدوي (للمتقدّمين)</summary>
+        <div class="row">
+          <input id="manualSrv" type="url" dir="ltr" placeholder="https://…" value="${esc(manualServer)}">
+          <button class="btn" id="saveSrv">حفظ</button>
+        </div>
+        <p class="hint">اتركه فاضي حتى ياخد العنوان التلقائي.</p>
+      </details>
       <h2>التثبيت كتطبيق</h2>
       <p><b>آيفون:</b> افتح الموقع بـ Safari ← زر المشاركة ← "إضافة إلى الشاشة الرئيسية".<br>
          <b>أندرويد:</b> افتحه بـ Chrome ← القائمة ⋮ ← "تثبيت التطبيق".</p>
@@ -151,34 +160,28 @@ function showSettings() {
       <p>شغّل المقطع وطفّي الشاشة عادي، الصوت رح يكمل. وإذا بدك توفّر نت وبطارية، طفّي خيار "عرض الفيديو" وخليه صوت بس.</p>
     </div>`;
 
-  $('#instList').addEventListener('change', (e) => {
-    currentInstance = e.target.value;
-    store.set('instance', currentInstance);
-    toast('تم اختيار السيرفر');
-  });
-  $('#addInst').onclick = () => {
-    let u = $('#newInst').value.trim().replace(/\/+$/, '');
-    if (!/^https:\/\//.test(u)) return toast('الرابط لازم يبلّش بـ https://');
-    if (!instances.includes(u)) instances.unshift(u);
-    currentInstance = u;
-    store.set('instances', instances); store.set('instance', u);
-    showSettings();
+  const test = async () => {
+    const el = $('#srvState');
+    el.textContent = '…';
+    await configReady;
+    const t0 = performance.now();
+    try {
+      const r = await fetch(server + '/health', { signal: AbortSignal.timeout(10000) });
+      el.textContent = r.ok ? '✅ ' + Math.round(performance.now() - t0) + 'ms' : '❌ ' + r.status;
+    } catch { el.textContent = '❌ مش متصل'; }
   };
-  $('#resetInst').onclick = () => {
-    instances = [...DEFAULT_INSTANCES]; currentInstance = instances[0];
-    store.set('instances', instances); store.set('instance', currentInstance);
-    showSettings();
+  $('#testSrv').onclick = test;
+  $('#saveSrv').onclick = () => {
+    const u = $('#manualSrv').value.trim().replace(/\/+$/, '');
+    if (u && !/^https:\/\//.test(u)) return toast('الرابط لازم يبلّش بـ https://');
+    manualServer = u;
+    store.set('manualServer', u);
+    if (u) server = u;
+    configReady = loadConfig();
+    toast('تم الحفظ');
+    configReady.then(showSettings);
   };
-  $('#testInst').onclick = () => {
-    document.querySelectorAll('.status').forEach(async (el) => {
-      el.textContent = '…';
-      const t0 = performance.now();
-      try {
-        const r = await fetch(el.dataset.url + '/trending?region=' + REGION, { signal: AbortSignal.timeout(10000) });
-        el.textContent = r.ok ? '✅ ' + Math.round(performance.now() - t0) + 'ms' : '❌ ' + r.status;
-      } catch { el.textContent = '❌'; }
-    });
-  };
+  test();
 }
 
 /* ================= المشغّل ================= */
@@ -275,9 +278,22 @@ async function loadVideo(id, { pushHistory = true } = {}) {
 
   const a = pickAudio(s.audioStreams);
   const v = pickVideo(s.videoStreams);
+  setMediaSession(s);
+  updateMini();
+
+  // يوتيوب بيفتح روابط المقطع بعد ثواني من تجهيزها، فمنستنّى مع عدّاد
+  while (s.readyAt && s.readyAt * 1000 > Date.now()) {
+    if (id !== currentId) return;
+    const left = Math.ceil((s.readyAt * 1000 - Date.now()) / 1000);
+    $('#watchMeta').textContent = 'جاري تجهيز المقطع… ' + left;
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  if (id !== currentId) return;
+  $('#watchMeta').textContent = [s.uploader, fmtViews(s.views)].filter(Boolean).join(' • ');
+
   if (a) {
-    audio.src = a.url;
-    current._video = v ? v.url : null;
+    audio.src = abs(a.url);
+    current._video = v ? abs(v.url) : null;
   } else if (s.hls) {
     audio.src = s.hls;          // احتياط: HLS (Safari بيدعمه مباشرة)
     current._video = null;
@@ -287,8 +303,6 @@ async function loadVideo(id, { pushHistory = true } = {}) {
     return;
   }
   applyVideoMode();
-  setMediaSession(s);
-  updateMini();
 
   try {
     await audio.play();

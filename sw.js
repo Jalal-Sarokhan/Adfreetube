@@ -1,5 +1,5 @@
 // بيخزّن ملفات التطبيق بس (مش الفيديوهات)، حتى يفتح بسرعة ويصير قابل للتثبيت.
-const CACHE = 'adfreetube-v2';
+const CACHE = 'adfreetube-v3';
 const SHELL = [
   './',
   './index.html',
