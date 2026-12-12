@@ -1,9 +1,9 @@
 # AdFreeTube
 
-يوتيوب بدون إعلانات على الآيفون والأندرويد والكمبيوتر.
+يوتيوب بدون إعلانات على الآيفون والأندرويد، بدون تطبيقات إضافية.
 
-التعليمات والتثبيت: https://jalal-sarokhan.github.io/Adfreetube/
+التعليمات: https://jalal-sarokhan.github.io/Adfreetube/
 
-- `app.js` – الكود: بيسكّر إعلانات الفيديو فوراً، بيخبّي الإعلانات بالقوائم، وبيسمح بالتشغيل بالخلفية.
-- `adfreetube.user.js` / `adfreetube.meta.js` – نفس الكود كـ Userscript (تلقائي عبر Userscripts بـ Safari أو Violentmonkey). بينعمل من app.js بـ `python make-userscript.py` (زيد VERSION).
-- `index.html` – صفحة التثبيت، وفيها كمان رمز الإشارة المرجعية (Bookmarklet) كبديل بدون تثبيت.
+- `index.html` – صفحة التعليمات: رمز الإشارة المرجعية (Bookmarklet) وأيقونة الشاشة الرئيسية.
+- `manifest.webmanifest` – الأيقونة بتفتح يوتيوب بالمتصفح (`?go=1`).
+- `app.js` – الإشارة بتحمّله على youtube.com: بيسكّر الإعلانات فوراً، بيخبّي الإعلانات بالقوائم، وبيسمح بالتشغيل بالخلفية.

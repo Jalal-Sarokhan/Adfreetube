@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>AdFreeTube</title>
-  <meta name="description" content="يوتيوب بدون إعلانات على الآيفون والأندرويد، تثبيت مرة وحدة، وبعدين تلقائي." />
+  <meta name="description" content="يوتيوب بدون إعلانات على الآيفون والأندرويد، بدون تطبيقات إضافية." />
   <meta name="theme-color" content="#0f0f12" />
   <link rel="icon" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -41,62 +41,56 @@
 <body>
 <main>
   <h1>▶ <b>AdFreeTube</b></h1>
-  <p class="lead">يوتيوب بدون إعلانات على الآيفون والأندرويد والكمبيوتر. تثبّته مرة وحدة، وبعدين بيشتغل لحاله. مجاني وبدون حساب.</p>
+  <p class="lead">يوتيوب بدون إعلانات على الآيفون والأندرويد. بدون تطبيقات إضافية، مجاني وبدون حساب.</p>
+
+  <h2>١. انسخ رمز AdFreeTube</h2>
+  <div class="code">
+    <input id="bm" readonly />
+    <button class="btn" id="copy">نسخ</button>
+  </div>
+  <p class="note" id="pcHint">على الكمبيوتر: اسحب هالزر لشريط الإشارات ← <a id="drag" class="btn" href="#">AdFreeTube</a></p>
 
   <div class="tabs" role="tablist">
-    <button role="tab" data-t="ios">آيفون</button>
-    <button role="tab" data-t="android">أندرويد</button>
-    <button role="tab" data-t="pc">كمبيوتر</button>
+    <button role="tab" data-t="ios">آيفون (Safari)</button>
+    <button role="tab" data-t="android">أندرويد (Chrome)</button>
   </div>
 
   <section data-p="ios">
-    <h2>التثبيت (مرة وحدة، دقيقتين)</h2>
+    <h2>٢. احفظه بالمفضّلة</h2>
     <ol>
-      <li>نزّل تطبيق <b>Userscripts</b> المجاني ← <a class="btn" href="https://apps.apple.com/app/userscripts/id1463298887">App Store</a></li>
-      <li>افتح <b>الإعدادات</b> ← <b>Apps</b> ← <b>Safari</b> ← <b>الإضافات (Erweiterungen)</b> ← <b>Userscripts</b> ← شغّلها، وعند "youtube.com" اختار <b>سماح (Erlauben)</b>.</li>
-      <li>ارجع لهالصفحة بـ Safari واضغط ← <a class="btn" href="adfreetube.user.js">تثبيت AdFreeTube</a></li>
-      <li>بالصفحة اللي بتفتح، اضغط زر الإضافات <kbd>🧩</kbd> بشريط العنوان ← <b>Userscripts</b> ← <b>Install</b>.</li>
-      <li>ارجع لهالصفحة ← زر المشاركة <kbd>⬆</kbd> ← <b>إلى الشاشة الرئيسية (Zum Home-Bildschirm)</b> ← طفّي <b>"فتح كتطبيق ويب" (Als Web-App öffnen)</b> ← <b>إضافة</b>.</li>
+      <li>بهالصفحة: زر المشاركة <kbd>⬆</kbd> ← <b>إضافة إشارة مرجعية</b> ← الموقع: <b>المفضّلة (Favoriten)</b> ← حفظ.</li>
+      <li>افتح الإشارات <kbd>📖</kbd> ← المفضّلة ← <b>تعديل</b> ← اضغط عالإشارة الجديدة.</li>
+      <li>الاسم: <b>AdFreeTube</b>. امسح الرابط وحط مكانه الرمز المنسوخ ← تم.</li>
+    </ol>
+    <h2>٣. حط التطبيق عالشاشة الرئيسية</h2>
+    <ol>
+      <li>بهالصفحة: زر المشاركة <kbd>⬆</kbd> ← <b>إلى الشاشة الرئيسية (Zum Home-Bildschirm)</b>.</li>
+      <li>طفّي <b>"فتح كتطبيق ويب" (Als Web-App öffnen)</b> ← <b>إضافة</b>.</li>
     </ol>
     <h2>الاستعمال</h2>
-    <p>اضغط أيقونة <b>AdFreeTube</b> عالشاشة الرئيسية ← بيفتح يوتيوب بـ Safari بدون إعلانات.</p>
-    <p class="note">لازم "فتح كتطبيق ويب" يكون <b>مطفي</b>، لأنو إضافات Safari بتشتغل بس جوّا Safari.</p>
-    <p class="note">نصيحة: احذف تطبيق يوتيوب أو ما تستعمله، لأنو بالتطبيق في إعلانات. وإذا انفتح التطبيق من رابط، اضغط فوق عاليمين على "youtube.com ↗" وبيتذكّر الآيفون يفتح يوتيوب بـ Safari بعدين.</p>
+    <ol>
+      <li>اضغط أيقونة <b>AdFreeTube</b> ← بيفتح يوتيوب بـ Safari.</li>
+      <li>اضغط على شريط العنوان تحت ← بالمفضّلة اضغط <b>AdFreeTube</b> ← بيطلع "AdFreeTube aktiv ✓" وخلص، بلا إعلانات.</li>
+    </ol>
+    <p class="note">ليش لازم "فتح كتطبيق ويب" يكون مطفي؟ لأنو المفضّلة بتشتغل بس جوّا Safari. وإذا عملت تحديث للصفحة، اضغط AdFreeTube بالمفضّلة مرة تانية.</p>
   </section>
 
   <section data-p="android" hidden>
-    <h2>التثبيت (مرة وحدة، دقيقتين)</h2>
+    <h2>٢. احفظه كإشارة</h2>
     <ol>
-      <li>نزّل متصفح <b>Firefox</b> المجاني ← <a class="btn" href="https://play.google.com/store/apps/details?id=org.mozilla.firefox">Play Store</a></li>
-      <li>بـ Firefox: القائمة <kbd>⋮</kbd> ← <b>الإضافات (Add-ons)</b> ← ثبّت <b>Violentmonkey</b>.</li>
-      <li>افتح هالصفحة بـ Firefox واضغط ← <a class="btn" href="adfreetube.user.js">تثبيت AdFreeTube</a> ← <b>Install</b>.</li>
-      <li>ارجع لهالصفحة بـ Firefox ← القائمة <kbd>⋮</kbd> ← <b>إضافة إلى الشاشة الرئيسية</b>.</li>
+      <li>بهالصفحة: القائمة <kbd>⋮</kbd> ← النجمة <kbd>☆</kbd> ← <b>تعديل</b>.</li>
+      <li>الاسم: <b>aft</b>. امسح الرابط وحط مكانه الرمز المنسوخ ← احفظ.</li>
+    </ol>
+    <h2>٣. حط التطبيق عالشاشة الرئيسية</h2>
+    <ol>
+      <li>بهالصفحة: القائمة <kbd>⋮</kbd> ← <b>إضافة إلى الشاشة الرئيسية</b> ← إضافة.</li>
     </ol>
     <h2>الاستعمال</h2>
-    <p>اضغط أيقونة <b>AdFreeTube</b> عالشاشة الرئيسية ← بيفتح يوتيوب بـ Firefox بدون إعلانات.</p>
-  </section>
-
-  <section data-p="pc" hidden>
-    <h2>التثبيت</h2>
     <ol>
-      <li>ثبّت إضافة <b>Violentmonkey</b> أو <b>Tampermonkey</b> لمتصفحك (Chrome / Firefox / Edge).</li>
-      <li>اضغط ← <a class="btn" href="adfreetube.user.js">تثبيت AdFreeTube</a> ← <b>Install</b>.</li>
+      <li>اضغط أيقونة <b>AdFreeTube</b> ← بيفتح يوتيوب بـ Chrome.</li>
+      <li>اكتب بشريط العنوان <b>aft</b> واختار الإشارة <b>aft</b> من الاقتراحات ← بيطلع "AdFreeTube aktiv ✓"، بلا إعلانات.</li>
     </ol>
   </section>
-
-  <details class="alt">
-    <summary>بدون تثبيت: إشارة مرجعية (Bookmark)</summary>
-    <p>إذا ما بدك تثبّت شي: احفظ هالرمز كإشارة مرجعية، وكل ما تفتح يوتيوب بالمتصفح اضغطها مرة.</p>
-    <div class="code">
-      <input id="bm" readonly />
-      <button class="btn" id="copy">نسخ</button>
-    </div>
-    <p class="note" id="pcHint">على الكمبيوتر: اسحب هالزر لشريط الإشارات ← <a id="drag" class="btn" href="#">AdFreeTube</a></p>
-    <ol>
-      <li>احفظ هالصفحة كإشارة مرجعية، وبعدين عدّلها: الاسم <b>AdFreeTube</b>، والرابط = الرمز المنسوخ. (آيفون: حطها بالمفضّلة.)</li>
-      <li>افتح <b>m.youtube.com</b> واضغط الإشارة. (آيفون: اضغط على شريط العنوان ← المفضّلة. أندرويد: اكتب اسمها بشريط العنوان واختارها.)</li>
-    </ol>
-  </details>
 
   <h2>معلومات</h2>
   <p class="note">يوتيوب بيضل نفسه بالمتصفح، بس كل إعلان بيختفي ويتسكّر خلال ثانية، والإعلانات بالقوائم بتختفي. ما في سيرفر ولا حساب، كل شي على جهازك.</p>
@@ -124,7 +118,7 @@
     document.querySelectorAll('[data-p]').forEach((el) => { el.hidden = el.dataset.p !== t; });
   };
   tabs.forEach((b) => (b.onclick = () => show(b.dataset.t)));
-  show(isIOS ? 'ios' : /Android/.test(ua) ? 'android' : 'pc');
+  show(/Android/.test(ua) ? 'android' : 'ios');
   // alte Installationen (Service Worker der früheren Version) entfernen
   if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister()));
 </script>
