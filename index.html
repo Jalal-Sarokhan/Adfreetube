@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>AdFreeTube</title>
+  <meta name="theme-color" content="#0f0f12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AdFreeTube" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button id="homeBtn" class="logo" aria-label="الرئيسية">▶ <span>AdFreeTube</span></button>
+    <form id="searchForm" class="search" role="search">
+      <input id="searchInput" type="search" placeholder="ابحث…" autocomplete="off" enterkeyhint="search" />
+    </form>
+    <button id="settingsBtn" class="icon-btn" aria-label="الإعدادات">⚙</button>
+  </header>
+
+  <!-- المشغّل: موجود دايماً بالصفحة حتى ما ينقطع الصوت لما تتنقل -->
+  <section id="watch" hidden>
+    <div class="player" id="player">
+      <video id="video" playsinline muted preload="auto"></video>
+      <div id="overlay" class="overlay" hidden>
+        <button id="bigPlay" class="big-play" aria-label="تشغيل">▶</button>
+      </div>
+      <div id="spinner" class="spinner" hidden></div>
+    </div>
+
+    <div class="controls" dir="ltr">
+      <button id="prevBtn" class="ctl" aria-label="السابق">⏮</button>
+      <button id="backBtn" class="ctl" aria-label="رجوع 10 ثواني">↺10</button>
+      <button id="playBtn" class="ctl main" aria-label="تشغيل/إيقاف">▶</button>
+      <button id="fwdBtn" class="ctl" aria-label="تقديم 10 ثواني">10↻</button>
+      <button id="nextBtn" class="ctl" aria-label="التالي">⏭</button>
+    </div>
+    <div class="seek" dir="ltr">
+      <span id="curTime">0:00</span>
+      <input id="seekBar" type="range" min="0" max="0" step="0.1" value="0" />
+      <span id="durTime">0:00</span>
+    </div>
+    <div class="toggles">
+      <label><input type="checkbox" id="videoToggle" /> عرض الفيديو</label>
+      <label><input type="checkbox" id="autoplayToggle" /> تشغيل تلقائي للتالي</label>
+      <button id="fsBtn" class="chip" hidden>ملء الشاشة</button>
+    </div>
+
+    <h1 id="watchTitle" class="watch-title"></h1>
+    <p id="watchMeta" class="watch-meta"></p>
+    <h2 class="section-title">مقاطع مقترحة</h2>
+    <div id="related" class="grid"></div>
+  </section>
+
+  <main id="view"></main>
+
+  <!-- مشغّل مصغّر لما تكون برّا صفحة المشاهدة -->
+  <div id="mini" class="mini" hidden>
+    <img id="miniThumb" alt="" />
+    <div id="miniTitle" class="mini-title"></div>
+    <button id="miniPlay" class="ctl" aria-label="تشغيل/إيقاف">▶</button>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
