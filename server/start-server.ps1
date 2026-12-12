@@ -3,6 +3,9 @@
 # Läuft dauerhaft im Hintergrund (Aufgabenplanung bei Anmeldung, siehe install-autostart.ps1).
 
 $ErrorActionPreference = 'Continue'
+# git darf im Hintergrund nie auf eine Anmeldung warten
+$env:GIT_TERMINAL_PROMPT = '0'
+$env:GCM_INTERACTIVE = 'never'
 $ServerDir = $PSScriptRoot
 $RepoDir = Split-Path $ServerDir -Parent
 $ConfigFile = Join-Path $RepoDir 'config.json'
