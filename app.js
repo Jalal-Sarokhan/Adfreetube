@@ -8,28 +8,37 @@
  */
 (() => {
 'use strict';
-if (window.__aft) { window.__aft.badge('AdFreeTube ist schon aktiv ✓'); return; }
+if (window.__aft) { window.__aft.diag(); return; }
 
-const state = { skipped: 0 };
+const state = { skipped: 0, lastAd: 0 };
 
 /* ---------- 1. Werbung im Player sofort beenden ----------
  * (Werbe-Daten zu löschen geht nicht mehr: dann wartet YouTubes Player ewig und startet nicht.) */
-let mutedByUs = false;
-setInterval(() => {
-  const player = document.querySelector('.html5-video-player');
-  const v = document.querySelector('video');
-  const adOn = player && (player.classList.contains('ad-showing') || player.classList.contains('ad-interrupting'));
-  if (adOn && v) {
-    if (!v.muted) { v.muted = true; mutedByUs = true; }
-    if (isFinite(v.duration) && v.duration > 0 && v.currentTime < v.duration - 0.2) { v.currentTime = v.duration - 0.1; state.skipped++; }
-    v.playbackRate = 16;
-  } else if (v && mutedByUs) {
-    v.muted = false; mutedByUs = false;
-    if (v.playbackRate === 16) v.playbackRate = 1;
+// Alle Player und alle <video> prüfen (m.youtube.com hat oft mehrere, z. B. eine Vorschau im Hintergrund).
+const AD_CLASS = '.ad-showing, .ad-interrupting';
+const AD_UI = '.ytp-ad-player-overlay, .ytp-ad-player-overlay-layout, .ytp-ad-preview-container, .ytp-ad-text, ' +
+  '.ytp-ad-duration-remaining, .ytp-ad-badge, .ytp-ad-simple-ad-badge, .ytp-ad-visit-advertiser-button, .ytp-ad-skip-button-container';
+function isAdPlayer(p) { return !!p && (p.matches(AD_CLASS) || !!p.querySelector(AD_UI) || !!p.closest(AD_CLASS)); }
+function tick() {
+  for (const v of document.querySelectorAll('video')) {
+    const p = v.closest('.html5-video-player') || v.parentElement;
+    if (isAdPlayer(p)) {
+      if (!v.muted) { v.muted = true; v.__aftMuted = true; }
+      v.style.opacity = '0';
+      if (isFinite(v.duration) && v.duration > 0 && v.currentTime < v.duration - 0.3) { v.currentTime = v.duration - 0.1; state.skipped++; }
+      try { v.playbackRate = 16; } catch {}
+      state.lastAd = Date.now();
+    } else if (v.__aftMuted || v.style.opacity === '0') {
+      if (v.__aftMuted) v.muted = false;
+      v.__aftMuted = false;
+      v.style.opacity = '';
+      if (v.playbackRate === 16) v.playbackRate = 1;
+    }
   }
   document.querySelectorAll('.ytp-ad-skip-button, .ytp-ad-skip-button-modern, .ytp-skip-ad-button, .ytp-ad-skip-button-container button')
     .forEach((b) => { try { b.click(); } catch {} });
-}, 250);
+}
+setInterval(tick, 250);
 
 /* ---------- 2. Werbe-Elemente ausblenden ---------- */
 const css = document.createElement('style');
@@ -43,7 +52,7 @@ css.textContent = `
   ytm-paid-content-overlay-renderer, ytm-mealbar-promo-renderer, ytm-statement-banner-renderer,
   ytm-engagement-panel-section-list-renderer[target-id*="ads"], .mealbar-promo-renderer, ytm-open-app-promo-renderer
   { display: none !important; }
-  .html5-video-player.ad-showing video, .html5-video-player.ad-interrupting video { opacity: 0 !important; }`;
+  .ad-showing video, .ad-interrupting video { opacity: 0 !important; }`;
 (document.head || document.documentElement).appendChild(css);
 
 /* ---------- 3. Hintergrund-Wiedergabe erlauben ---------- */
@@ -67,13 +76,28 @@ function badge(text) {
   document.documentElement.appendChild(b);
   setTimeout(() => b.remove(), 2500);
 }
-window.__aft = { state, badge };
-
-// War beim Antippen schon ein Video mit Werbung offen? Dann neu starten, damit es ohne Werbung lädt.
-const player = document.querySelector('.html5-video-player');
-if (player && (player.classList.contains('ad-showing') || player.classList.contains('ad-interrupting'))) {
-  const v = document.querySelector('video');
-  if (v) { v.muted = true; mutedByUs = true; }
+// Diagnose (zweites Antippen des Lesezeichens): zeigt, was gerade im Player passiert
+function diag() {
+  const lines = ['AdFreeTube v3 aktiv ✓  übersprungen: ' + state.skipped + (state.lastAd ? '  letzte Werbung vor ' + Math.round((Date.now() - state.lastAd) / 1000) + 's' : '')];
+  document.querySelectorAll('.html5-video-player').forEach((p, i) => {
+    lines.push('Player ' + i + ': ' + String(p.className).replace(/\s+/g, ' ').slice(0, 160) + (isAdPlayer(p) ? '  [WERBUNG]' : ''));
+  });
+  document.querySelectorAll('video').forEach((v, i) => {
+    const chain = []; let e = v.parentElement;
+    for (let k = 0; k < 4 && e; k++, e = e.parentElement) chain.push(e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/).slice(0, 3).join('.') : ''));
+    lines.push('Video ' + i + ': ' + (isFinite(v.duration) ? v.currentTime.toFixed(0) + '/' + v.duration.toFixed(0) + 's' : '?') + (v.paused ? ' pausiert' : ' läuft') + (v.muted ? ' stumm' : '') + ' | ' + chain.join(' < '));
+  });
+  const adEls = [...new Set([...document.querySelectorAll('[class*="ad-"],[class*="-ad"],[id*="ad-"]')].map((e) => e.tagName.toLowerCase() + '.' + String(e.className).trim().split(/\s+/).filter((c) => /(^|-)ads?(-|$)/.test(c)).slice(0, 2).join('.')).filter((x) => !x.endsWith('.')))].slice(0, 14);
+  lines.push('Werbe-Elemente: ' + (adEls.join(', ') || 'keine'));
+  const box = document.createElement('div');
+  box.textContent = lines.join('\n');
+  box.style.cssText = 'position:fixed;inset:auto 8px calc(90px + env(safe-area-inset-bottom,0px)) 8px;max-height:60vh;overflow:auto;z-index:2147483647;' +
+    'background:rgba(0,0,0,.88);color:#fff;font:12px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all;padding:12px;border-radius:12px;direction:ltr;text-align:left';
+  box.onclick = () => box.remove();
+  document.documentElement.appendChild(box);
 }
+window.__aft = { state, badge, diag };
+
+tick();
 badge('AdFreeTube aktiv ✓ – ohne Werbung');
 })();
