@@ -4,10 +4,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>AdFreeTube</title>
-  <meta name="description" content="يوتيوب بدون إعلانات على الآيفون والأندرويد، بدون تطبيق وبدون سيرفر." />
+  <meta name="description" content="يوتيوب بدون إعلانات على الآيفون والأندرويد، تثبيت مرة وحدة، وبعدين تلقائي." />
   <meta name="theme-color" content="#0f0f12" />
   <link rel="icon" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="AdFreeTube" />
+  <script>
+    // Start vom Home-Bildschirm (?go=1): direkt zu YouTube im Browser, wo die Erweiterung läuft
+    if (new URLSearchParams(location.search).has('go')) location.replace('https://m.youtube.com/');
+  </script>
   <style>
     :root { --bg:#0f0f12; --surface:#1b1b21; --surface-2:#26262e; --text:#f1f1f4; --muted:#a3a3b0; --accent:#ff5c5c; color-scheme: dark; }
     * { box-sizing: border-box; }
@@ -50,9 +56,11 @@
       <li>افتح <b>الإعدادات</b> ← <b>Apps</b> ← <b>Safari</b> ← <b>الإضافات (Erweiterungen)</b> ← <b>Userscripts</b> ← شغّلها، وعند "youtube.com" اختار <b>سماح (Erlauben)</b>.</li>
       <li>ارجع لهالصفحة بـ Safari واضغط ← <a class="btn" href="adfreetube.user.js">تثبيت AdFreeTube</a></li>
       <li>بالصفحة اللي بتفتح، اضغط زر الإضافات <kbd>🧩</kbd> بشريط العنوان ← <b>Userscripts</b> ← <b>Install</b>.</li>
+      <li>ارجع لهالصفحة ← زر المشاركة <kbd>⬆</kbd> ← <b>إلى الشاشة الرئيسية (Zum Home-Bildschirm)</b> ← طفّي <b>"فتح كتطبيق ويب" (Als Web-App öffnen)</b> ← <b>إضافة</b>.</li>
     </ol>
     <h2>الاستعمال</h2>
-    <p>ولا شي. افتح <b>m.youtube.com</b> بـ Safari والإعلانات بتختفي لحالها، كل مرة.</p>
+    <p>اضغط أيقونة <b>AdFreeTube</b> عالشاشة الرئيسية ← بيفتح يوتيوب بـ Safari بدون إعلانات.</p>
+    <p class="note">لازم "فتح كتطبيق ويب" يكون <b>مطفي</b>، لأنو إضافات Safari بتشتغل بس جوّا Safari.</p>
     <p class="note">نصيحة: احذف تطبيق يوتيوب أو ما تستعمله، لأنو بالتطبيق في إعلانات. وإذا انفتح التطبيق من رابط، اضغط فوق عاليمين على "youtube.com ↗" وبيتذكّر الآيفون يفتح يوتيوب بـ Safari بعدين.</p>
   </section>
 
@@ -62,9 +70,10 @@
       <li>نزّل متصفح <b>Firefox</b> المجاني ← <a class="btn" href="https://play.google.com/store/apps/details?id=org.mozilla.firefox">Play Store</a></li>
       <li>بـ Firefox: القائمة <kbd>⋮</kbd> ← <b>الإضافات (Add-ons)</b> ← ثبّت <b>Violentmonkey</b>.</li>
       <li>افتح هالصفحة بـ Firefox واضغط ← <a class="btn" href="adfreetube.user.js">تثبيت AdFreeTube</a> ← <b>Install</b>.</li>
+      <li>ارجع لهالصفحة بـ Firefox ← القائمة <kbd>⋮</kbd> ← <b>إضافة إلى الشاشة الرئيسية</b>.</li>
     </ol>
     <h2>الاستعمال</h2>
-    <p>ولا شي. افتح <b>m.youtube.com</b> بـ Firefox والإعلانات بتختفي لحالها، كل مرة.</p>
+    <p>اضغط أيقونة <b>AdFreeTube</b> عالشاشة الرئيسية ← بيفتح يوتيوب بـ Firefox بدون إعلانات.</p>
   </section>
 
   <section data-p="pc" hidden>
