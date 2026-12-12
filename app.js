@@ -54,7 +54,7 @@ setHTML(document.body, `
     </div>
     <div class="seek" dir="ltr">
       <span id="curTime">0:00</span>
-      <input id="seekBar" type="range" min="0" max="0" step="0.1" value="0" />
+      <input id="seekBar" type="range" min="0" max="1" step="0.1" value="0" />
       <span id="durTime">0:00</span>
     </div>
     <div class="toggles">
@@ -172,7 +172,13 @@ const getRelated = async (id) => parseItems(await yt('next', { videoId: id })).f
 async function getVideo(id) {
   const p = await yt('player', { videoId: id, contentCheckOk: true, racyCheckOk: true }, VR);
   const st = p.playabilityStatus || {};
-  if (st.status !== 'OK') throw new Error(st.reason || 'هالمقطع ما بينفتح.');
+  if (st.status !== 'OK') {
+    // يوتيوب بيعمل هيك لما يشوف طلبات كتيرة من نفس الشبكة
+    if (st.status === 'LOGIN_REQUIRED' && /bot|روبوت/i.test(st.reason || '')) {
+      throw new Error('يوتيوب وقّف هالشبكة مؤقتاً (فحص روبوت). جرّب بعد شوي، أو بدّل من الواي فاي للنت الخلوي.');
+    }
+    throw new Error(st.reason || 'هالمقطع ما بينفتح.');
+  }
   const d = p.videoDetails || {}, sd = p.streamingData || {};
   const af = (sd.adaptiveFormats || []).filter((f) => f.url);
   const audioF = af.filter((f) => /^audio\/mp4/.test(f.mimeType)).sort((a, b) => b.bitrate - a.bitrate)[0];
@@ -274,6 +280,7 @@ async function loadVideo(id, { pushHistory = true } = {}) {
   $('#watchMeta').textContent = '';
   setHTML($('#related'), '');
   video.removeAttribute('src'); video.load();
+  $('#seekBar').max = 1; $('#seekBar').value = 0; $('#curTime').textContent = $('#durTime').textContent = '0:00';
   playerEl.style.backgroundImage = `url("${thumb(id, 'hqdefault')}")`;
   setLoading(true);
 
