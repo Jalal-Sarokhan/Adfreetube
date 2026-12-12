@@ -252,6 +252,8 @@ async function loadVideo(id, { pushHistory = true } = {}) {
   if (pushHistory && currentId) backStack.push(currentId);
   currentId = id;
   current = null;
+  // altes Stück sofort stoppen, sonst feuert sein "ended" während der Countdown läuft
+  if (audio.src && audio.src !== silentUrl) audio.pause();
   $('#overlay').hidden = true;
   $('#watchTitle').textContent = '';
   $('#watchMeta').textContent = '';

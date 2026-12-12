@@ -67,7 +67,8 @@ def _flat(url, limit):
     opts = {**BASE_OPTS, "extract_flat": "in_playlist", "playlistend": limit}
     with yt_dlp.YoutubeDL(opts) as ydl:
         info = ydl.extract_info(url, download=False)
-    return [to_item(e) for e in (info.get("entries") or []) if e and e.get("id")]
+    return [to_item(e) for e in (info.get("entries") or [])
+            if e and len(e.get("id") or "") == 11 and e.get("ie_key") in (None, "Youtube")]  # nur Videos
 
 
 def _video(vid):
