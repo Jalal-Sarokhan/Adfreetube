@@ -27,54 +27,70 @@
     kbd { background: var(--surface-2); border-radius: 6px; padding: 1px 6px; font: inherit; color: var(--text); }
     a { color: var(--accent); }
     [hidden] { display:none !important; }
+    details.alt { margin-top: 28px; background: var(--surface); border-radius: 12px; padding: 12px 14px; }
+    details.alt summary { cursor: pointer; font-weight: 600; }
+    ol .btn { margin-inline-start: 6px; padding: 6px 12px; font-size: 14px; }
   </style>
 </head>
 <body>
 <main>
   <h1>▶ <b>AdFreeTube</b></h1>
-  <p class="lead">يوتيوب بدون إعلانات على الآيفون والأندرويد والكمبيوتر. بدون تطبيق، بدون سيرفر، ومجاني.</p>
+  <p class="lead">يوتيوب بدون إعلانات على الآيفون والأندرويد والكمبيوتر. تثبّته مرة وحدة، وبعدين بيشتغل لحاله. مجاني وبدون حساب.</p>
 
-  <h2>كيف بيشتغل؟</h2>
-  <p>بتحفظ إشارة مرجعية (Bookmark) وحدة بالمتصفح. بتفتح موقع يوتيوب، بتضغط الإشارة مرة وحدة، وبيطلع فوق "AdFreeTube aktiv ✓". من هيك وطالع كل إعلان بيختفي وبيتسكّر لحاله خلال ثانية، والصوت بيكمّل بالخلفية والشاشة مطفأة. يوتيوب بيضل نفسه، بس بلا إعلانات.</p>
-
-  <h2>١. انسخ رمز الإشارة</h2>
-  <div class="code">
-    <input id="bm" readonly />
-    <button class="btn" id="copy">نسخ</button>
-  </div>
-  <p class="note" id="pcHint">على الكمبيوتر: اسحب هالزر لشريط الإشارات ← <a id="drag" class="btn" href="#">AdFreeTube</a></p>
-
-  <h2>٢. احفظه كإشارة</h2>
   <div class="tabs" role="tablist">
-    <button role="tab" data-t="ios">آيفون (Safari)</button>
-    <button role="tab" data-t="android">أندرويد (Chrome)</button>
+    <button role="tab" data-t="ios">آيفون</button>
+    <button role="tab" data-t="android">أندرويد</button>
+    <button role="tab" data-t="pc">كمبيوتر</button>
   </div>
-  <ol data-p="ios">
-    <li>بهالصفحة اضغط زر المشاركة <kbd>⬆</kbd> ← <b>إضافة إشارة مرجعية</b> ← حفظ.</li>
-    <li>افتح الإشارات <kbd>📖</kbd> ← <b>تعديل</b> ← اضغط على الإشارة الجديدة.</li>
-    <li>غيّر الاسم لـ <b>AdFreeTube</b>، وامسح الرابط وحط مكانه الرمز اللي نسخته.</li>
-    <li>تحت "الموقع" اختار <b>المفضّلة (Favoriten)</b> ← تم.</li>
-  </ol>
-  <ol data-p="android" hidden>
-    <li>بهالصفحة اضغط القائمة <kbd>⋮</kbd> ← النجمة <kbd>☆</kbd> لتحفظها كإشارة.</li>
-    <li>بعدها اضغط <b>تعديل</b> (أو: القائمة ⋮ ← الإشارات ← ⋮ جنب الإشارة ← تعديل).</li>
-    <li>غيّر الاسم لـ <b>aft</b>، وامسح الرابط وحط مكانه الرمز اللي نسخته. ← احفظ.</li>
-  </ol>
 
-  <h2>٣. الاستعمال</h2>
-  <ol data-p="ios">
-    <li>بـ Safari اكتب <b>m.youtube.com</b> بشريط العنوان وافتحه.</li>
-    <li>اضغط على شريط العنوان تحت (youtube.com) ← بتطلع المفضّلة ← اضغط <b>AdFreeTube</b>.</li>
-  </ol>
-  <ol data-p="android" hidden>
-    <li>بـ Chrome اكتب <b>m.youtube.com</b> بشريط العنوان وافتحه.</li>
-    <li>اكتب بشريط العنوان <b>aft</b> واختار الإشارة <b>aft</b> من الاقتراحات (مش البحث).</li>
-  </ol>
-  <p class="note"><b>مهم:</b> لازم يوتيوب يفتح <b>جوّا المتصفح</b>، مش بتطبيق يوتيوب. إذا انفتح التطبيق (بتشوف فوق "◀ Safari" أو "◀ Chrome")، ارجع واكتب <b>m.youtube.com</b> بنفسك بشريط العنوان بدل ما تضغط على رابط. وعلى الآيفون استعمل <b>Safari</b>.</p>
-  <p class="note">الإشارة بتضل شغّالة طول ما الصفحة مفتوحة. إذا عملت تحديث للصفحة (↻) أو فتحت يوتيوب من جديد، اضغطها مرة تانية. وإذا طلعتلك صفحة موافقة على الكوكيز، اختار وحدة منهن أول.</p>
+  <section data-p="ios">
+    <h2>التثبيت (مرة وحدة، دقيقتين)</h2>
+    <ol>
+      <li>نزّل تطبيق <b>Userscripts</b> المجاني ← <a class="btn" href="https://apps.apple.com/app/userscripts/id1463298887">App Store</a></li>
+      <li>افتح <b>الإعدادات</b> ← <b>Apps</b> ← <b>Safari</b> ← <b>الإضافات (Erweiterungen)</b> ← <b>Userscripts</b> ← شغّلها، وعند "youtube.com" اختار <b>سماح (Erlauben)</b>.</li>
+      <li>ارجع لهالصفحة بـ Safari واضغط ← <a class="btn" href="adfreetube.user.js">تثبيت AdFreeTube</a></li>
+      <li>بالصفحة اللي بتفتح، اضغط زر الإضافات <kbd>🧩</kbd> بشريط العنوان ← <b>Userscripts</b> ← <b>Install</b>.</li>
+    </ol>
+    <h2>الاستعمال</h2>
+    <p>ولا شي. افتح <b>m.youtube.com</b> بـ Safari والإعلانات بتختفي لحالها، كل مرة.</p>
+    <p class="note">نصيحة: احذف تطبيق يوتيوب أو ما تستعمله، لأنو بالتطبيق في إعلانات. وإذا انفتح التطبيق من رابط، اضغط فوق عاليمين على "youtube.com ↗" وبيتذكّر الآيفون يفتح يوتيوب بـ Safari بعدين.</p>
+  </section>
+
+  <section data-p="android" hidden>
+    <h2>التثبيت (مرة وحدة، دقيقتين)</h2>
+    <ol>
+      <li>نزّل متصفح <b>Firefox</b> المجاني ← <a class="btn" href="https://play.google.com/store/apps/details?id=org.mozilla.firefox">Play Store</a></li>
+      <li>بـ Firefox: القائمة <kbd>⋮</kbd> ← <b>الإضافات (Add-ons)</b> ← ثبّت <b>Violentmonkey</b>.</li>
+      <li>افتح هالصفحة بـ Firefox واضغط ← <a class="btn" href="adfreetube.user.js">تثبيت AdFreeTube</a> ← <b>Install</b>.</li>
+    </ol>
+    <h2>الاستعمال</h2>
+    <p>ولا شي. افتح <b>m.youtube.com</b> بـ Firefox والإعلانات بتختفي لحالها، كل مرة.</p>
+  </section>
+
+  <section data-p="pc" hidden>
+    <h2>التثبيت</h2>
+    <ol>
+      <li>ثبّت إضافة <b>Violentmonkey</b> أو <b>Tampermonkey</b> لمتصفحك (Chrome / Firefox / Edge).</li>
+      <li>اضغط ← <a class="btn" href="adfreetube.user.js">تثبيت AdFreeTube</a> ← <b>Install</b>.</li>
+    </ol>
+  </section>
+
+  <details class="alt">
+    <summary>بدون تثبيت: إشارة مرجعية (Bookmark)</summary>
+    <p>إذا ما بدك تثبّت شي: احفظ هالرمز كإشارة مرجعية، وكل ما تفتح يوتيوب بالمتصفح اضغطها مرة.</p>
+    <div class="code">
+      <input id="bm" readonly />
+      <button class="btn" id="copy">نسخ</button>
+    </div>
+    <p class="note" id="pcHint">على الكمبيوتر: اسحب هالزر لشريط الإشارات ← <a id="drag" class="btn" href="#">AdFreeTube</a></p>
+    <ol>
+      <li>احفظ هالصفحة كإشارة مرجعية، وبعدين عدّلها: الاسم <b>AdFreeTube</b>، والرابط = الرمز المنسوخ. (آيفون: حطها بالمفضّلة.)</li>
+      <li>افتح <b>m.youtube.com</b> واضغط الإشارة. (آيفون: اضغط على شريط العنوان ← المفضّلة. أندرويد: اكتب اسمها بشريط العنوان واختارها.)</li>
+    </ol>
+  </details>
 
   <h2>معلومات</h2>
-  <p class="note">كل شي بيصير على جهازك مباشرة مع يوتيوب، ما في سيرفر بالنص ولا حساب. لتطفي الشاشة والصوت يكمّل: شغّل المقطع وطفّي الشاشة عادي، أو طفّي "عرض الفيديو" لتوفّر نت.</p>
+  <p class="note">يوتيوب بيضل نفسه بالمتصفح، بس كل إعلان بيختفي ويتسكّر خلال ثانية، والإعلانات بالقوائم بتختفي. ما في سيرفر ولا حساب، كل شي على جهازك.</p>
 </main>
 <script>
   const BASE = 'https://jalal-sarokhan.github.io/Adfreetube/';
@@ -99,7 +115,7 @@
     document.querySelectorAll('[data-p]').forEach((el) => { el.hidden = el.dataset.p !== t; });
   };
   tabs.forEach((b) => (b.onclick = () => show(b.dataset.t)));
-  show(/Android/.test(ua) ? 'android' : 'ios');
+  show(isIOS ? 'ios' : /Android/.test(ua) ? 'android' : 'pc');
   // alte Installationen (Service Worker der früheren Version) entfernen
   if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister()));
 </script>

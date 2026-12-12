@@ -53,7 +53,8 @@ css.textContent = `
   ytm-engagement-panel-section-list-renderer[target-id*="ads"], .mealbar-promo-renderer, ytm-open-app-promo-renderer
   { display: none !important; }
   .ad-showing video, .ad-interrupting video { opacity: 0 !important; }`;
-(document.head || document.documentElement).appendChild(css);
+if (document.documentElement) document.documentElement.appendChild(css);
+else document.addEventListener('DOMContentLoaded', () => document.documentElement.appendChild(css));
 
 /* ---------- 3. Hintergrund-Wiedergabe erlauben ---------- */
 try {
@@ -73,7 +74,7 @@ function badge(text) {
   b.textContent = text;
   b.style.cssText = 'position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:2147483647;' +
     'background:#ff5c5c;color:#fff;font:600 15px system-ui,-apple-system,sans-serif;padding:10px 16px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.35);direction:ltr';
-  document.documentElement.appendChild(b);
+  (document.body || document.documentElement).appendChild(b);
   setTimeout(() => b.remove(), 2500);
 }
 // Diagnose (zweites Antippen des Lesezeichens): zeigt, was gerade im Player passiert
@@ -99,5 +100,6 @@ function diag() {
 window.__aft = { state, badge, diag };
 
 tick();
-badge('AdFreeTube aktiv ✓ – ohne Werbung');
+// Als Userscript (automatisch) ohne Hinweis, beim Lesezeichen kurz bestätigen
+if (typeof GM_info === 'undefined') badge('AdFreeTube aktiv ✓ – ohne Werbung');
 })();
