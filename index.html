@@ -78,7 +78,7 @@
 <script>
   const BASE = 'https://jalal-sarokhan.github.io/Adfreetube/';
   // اللودر: على youtube.com بيجيب app.js وبيشغّله (ببيئة يوتيوب، فمسموح يحكي مع يوتيوب)
-  const loader = `(async()=>{const h=location.hostname;if(!/(^|\\.)youtube\\.com$/.test(h)){location.href='https://m.youtube.com/';return}if(h!=='www.youtube.com'&&h!=='m.youtube.com'){alert('AdFreeTube: كمّل لصفحة يوتيوب الأساسية أول، وبعدين اضغط الإشارة.');return}try{const c=await(await fetch('${BASE}app.js?'+Date.now())).text();const p=window.trustedTypes&&trustedTypes.createPolicy('aftl'+Date.now(),{createScript:s=>s});(0,eval)(p?p.createScript(c):c)}catch(e){alert('AdFreeTube: '+e.message)}})()`;
+  const loader = `(async()=>{const h=location.hostname;if(h!=='www.youtube.com'&&h!=='m.youtube.com'){alert('AdFreeTube: افتح m.youtube.com بالمتصفح أول (اكتبه بشريط العنوان)، وبعدين اضغط الإشارة.');return}try{const c=await(await fetch('${BASE}app.js?'+Date.now())).text();const p=window.trustedTypes&&trustedTypes.createPolicy('aftl'+Date.now(),{createScript:s=>s});(0,eval)(p?p.createScript(c):c)}catch(e){alert('AdFreeTube: '+e.message)}})()`;
   const code = 'javascript:' + loader.replace(/\n/g, '');
   const bm = document.getElementById('bm');
   bm.value = code;
