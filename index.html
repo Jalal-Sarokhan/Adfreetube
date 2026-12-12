@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>AdFreeTube</title>
+  <meta name="description" content="يوتيوب بدون إعلانات على الآيفون والأندرويد، بدون تطبيق وبدون سيرفر." />
+  <meta name="theme-color" content="#0f0f12" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <style>
+    :root { --bg:#0f0f12; --surface:#1b1b21; --surface-2:#26262e; --text:#f1f1f4; --muted:#a3a3b0; --accent:#ff5c5c; color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif; }
+    main { max-width: 640px; margin: 0 auto; padding: 28px 16px 60px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 b { color: var(--accent); }
+    .lead { color: var(--muted); margin: 0 0 24px; }
+    h2 { font-size: 19px; margin: 30px 0 10px; }
+    .tabs { display:flex; gap:8px; margin: 8px 0 14px; }
+    .tabs button { flex:1; padding:10px; border-radius:10px; border:1px solid var(--surface-2); background:var(--surface); color:var(--text); font:inherit; font-weight:600; cursor:pointer; }
+    .tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); }
+    ol { padding-inline-start: 22px; margin: 0; } li { margin: 8px 0; }
+    .code { display:flex; gap:8px; margin: 10px 0; }
+    .code input { flex:1; min-width:0; direction:ltr; padding:10px; border-radius:10px; border:1px solid var(--surface-2); background:var(--surface); color:var(--muted); font: 13px ui-monospace,monospace; }
+    .btn { display:inline-block; background:var(--accent); color:#fff; border:0; border-radius:10px; padding:10px 16px; font:inherit; font-weight:700; text-decoration:none; cursor:pointer; white-space:nowrap; }
+    .note { background: var(--surface); border-radius: 12px; padding: 12px 14px; color: var(--muted); font-size: 14px; }
+    kbd { background: var(--surface-2); border-radius: 6px; padding: 1px 6px; font: inherit; color: var(--text); }
+    a { color: var(--accent); }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>▶ <b>AdFreeTube</b></h1>
+  <p class="lead">يوتيوب بدون إعلانات على الآيفون والأندرويد والكمبيوتر. بدون تطبيق، بدون سيرفر، ومجاني.</p>
+
+  <h2>كيف بيشتغل؟</h2>
+  <p>بتحفظ إشارة مرجعية (Bookmark) وحدة بالمتصفح. بتفتح موقع يوتيوب، بتضغط الإشارة، وبيتحوّل يوتيوب لمشغّل نظيف: بحث، مقاطع مقترحة، تشغيل بالخلفية والشاشة مطفأة، وما في ولا إعلان.</p>
+
+  <h2>١. انسخ رمز الإشارة</h2>
+  <div class="code">
+    <input id="bm" readonly />
+    <button class="btn" id="copy">نسخ</button>
+  </div>
+  <p class="note" id="pcHint">على الكمبيوتر: اسحب هالزر لشريط الإشارات ← <a id="drag" class="btn" href="#">AdFreeTube</a></p>
+
+  <h2>٢. احفظه كإشارة</h2>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-t="ios">آيفون (Safari)</button>
+    <button role="tab" data-t="android">أندرويد (Chrome)</button>
+  </div>
+  <ol data-p="ios">
+    <li>بهالصفحة اضغط زر المشاركة <kbd>⬆</kbd> ← <b>إضافة إشارة مرجعية</b> ← حفظ.</li>
+    <li>افتح الإشارات <kbd>📖</kbd> ← <b>تعديل</b> ← اضغط على الإشارة الجديدة.</li>
+    <li>غيّر الاسم لـ <b>AdFreeTube</b>، وامسح الرابط وحط مكانه الرمز اللي نسخته. ← تم.</li>
+  </ol>
+  <ol data-p="android" hidden>
+    <li>بهالصفحة اضغط القائمة <kbd>⋮</kbd> ← النجمة <kbd>☆</kbd> لتحفظها كإشارة.</li>
+    <li>بعدها اضغط <b>تعديل</b> (أو: القائمة ⋮ ← الإشارات ← ⋮ جنب الإشارة ← تعديل).</li>
+    <li>غيّر الاسم لـ <b>aft</b>، وامسح الرابط وحط مكانه الرمز اللي نسخته. ← احفظ.</li>
+  </ol>
+
+  <h2>٣. الاستعمال</h2>
+  <ol data-p="ios">
+    <li>بـ Safari اكتب <b>m.youtube.com</b> بشريط العنوان وافتحه.</li>
+    <li>افتح الإشارات <kbd>📖</kbd> واضغط <b>AdFreeTube</b>.</li>
+  </ol>
+  <ol data-p="android" hidden>
+    <li>بـ Chrome اكتب <b>m.youtube.com</b> بشريط العنوان وافتحه.</li>
+    <li>اكتب بشريط العنوان <b>aft</b> واختار الإشارة <b>aft</b> من الاقتراحات (مش البحث).</li>
+  </ol>
+  <p class="note">إذا كنت فاتح مقطع على يوتيوب وضغطت الإشارة، بيكمّل نفس المقطع بدون إعلانات. وإذا طلعتلك صفحة موافقة على الكوكيز، اختار وحدة منهن أول.</p>
+
+  <h2>معلومات</h2>
+  <p class="note">كل شي بيصير على جهازك مباشرة مع يوتيوب، ما في سيرفر بالنص ولا حساب. لتطفي الشاشة والصوت يكمّل: شغّل المقطع وطفّي الشاشة عادي، أو طفّي "عرض الفيديو" لتوفّر نت.</p>
+</main>
+<script>
+  const BASE = 'https://jalal-sarokhan.github.io/Adfreetube/';
+  // اللودر: على youtube.com بيجيب app.js وبيشغّله (ببيئة يوتيوب، فمسموح يحكي مع يوتيوب)
+  const loader = `(async()=>{const h=location.hostname;if(!/(^|\\.)youtube\\.com$/.test(h)){location.href='https://m.youtube.com/';return}if(h!=='www.youtube.com'&&h!=='m.youtube.com'){alert('AdFreeTube: كمّل لصفحة يوتيوب الأساسية أول، وبعدين اضغط الإشارة.');return}try{const c=await(await fetch('${BASE}app.js?'+Date.now())).text();const p=window.trustedTypes&&trustedTypes.createPolicy('aftl'+Date.now(),{createScript:s=>s});(0,eval)(p?p.createScript(c):c)}catch(e){alert('AdFreeTube: '+e.message)}})()`;
+  const code = 'javascript:' + loader.replace(/\n/g, '');
+  const bm = document.getElementById('bm');
+  bm.value = code;
+  document.getElementById('drag').href = code;
+  document.getElementById('drag').onclick = (e) => e.preventDefault();
+  document.getElementById('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText(code); } catch { bm.select(); document.execCommand('copy'); }
+    document.getElementById('copy').textContent = 'تم النسخ ✓';
+  };
+  const ua = navigator.userAgent;
+  const isIOS = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const isMobile = isIOS || /Android/.test(ua);
+  document.getElementById('pcHint').hidden = isMobile;
+  const tabs = document.querySelectorAll('[data-t]');
+  const show = (t) => {
+    tabs.forEach((b) => b.setAttribute('aria-selected', b.dataset.t === t));
+    document.querySelectorAll('[data-p]').forEach((el) => { el.hidden = el.dataset.p !== t; });
+  };
+  tabs.forEach((b) => (b.onclick = () => show(b.dataset.t)));
+  show(/Android/.test(ua) ? 'android' : 'ios');
+  // alte Installationen (Service Worker der früheren Version) entfernen
+  if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister()));
+</script>
+</body>
+</html>
